@@ -22,14 +22,15 @@ echo "OK: Airflow healthy"
 
 echo "==> Checking S3 bucket s3://${BUCKET}"
 if command -v aws >/dev/null 2>&1; then
-  aws --endpoint-url=http://localhost:4566 s3 ls "s3://${BUCKET}" >/dev/null
+  AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1 \
+    aws --endpoint-url=http://localhost:4566 s3 ls "s3://${BUCKET}" >/dev/null
 else
   docker run --rm \
     -e AWS_ACCESS_KEY_ID=test \
     -e AWS_SECRET_ACCESS_KEY=test \
     -e AWS_DEFAULT_REGION=us-east-1 \
     --add-host=host.docker.internal:host-gateway \
-    amazon/aws-cli:2 \
+    amazon/aws-cli:latest \
     s3 ls "s3://${BUCKET}" --endpoint-url "http://host.docker.internal:4566" >/dev/null
 fi
 echo "OK: bucket exists"

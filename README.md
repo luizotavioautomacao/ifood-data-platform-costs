@@ -91,7 +91,7 @@ make verify    # valida health + bucket S3
 
 | Fase | Status | Entregável |
 |------|--------|------------|
-| 1 — Fundação | 🟡 Em progresso | Docker Compose + scaffold |
+| 1 — Fundação | ✅ Concluída | Docker Compose + scaffold |
 | 2 — Pipeline | ⬜ Planejado | Ingestion + dbt + Airflow DAGs |
 | 3 — Anomalias | ⬜ Planejado | `anomaly/detector.py` |
 | 4 — Dashboard | ⬜ Planejado | Streamlit Cloud |
