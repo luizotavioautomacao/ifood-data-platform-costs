@@ -1,0 +1,3 @@
+# Fase 1: base image já inclui apache-airflow 2.8.4
+# Adicionar deps de ingestion/dbt na Fase 2
+psycopg2-binary==2.9.9
